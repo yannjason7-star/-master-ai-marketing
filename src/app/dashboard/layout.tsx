@@ -16,88 +16,90 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="min-h-screen bg-[#050B14] text-slate-100 flex">
-      {/* 1. BARRE LATÉRALE GAUCHE (Navigation) */}
-      <aside className="w-64 border-r border-slate-800 bg-[#0A192F]/60 flex flex-col justify-between p-6">
+      {/* 1. BARRE LATÉRALE GAUCHE */}
+      <aside className="w-64 border-r border-slate-800 bg-[#0A192F]/80 flex flex-col justify-between p-6 shrink-0">
         <div>
           {/* Logo du Studio */}
           <div className="mb-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#00F0FF]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
               Master AI Marketing
             </span>
-            <h2 className="text-lg font-black tracking-tight text-white mt-1">
+            <h2 className="text-lg font-black tracking-tight text-white mt-0.5">
               CONTROL CENTER
             </h2>
           </div>
 
-          {/* Liens de navigation */}
-          <nav className="space-y-2">
+          {/* Navigation active vers les 5 rubriques */}
+          <nav className="space-y-1.5">
+            <Link
+              href="/dashboard"
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"
+            >
+              <LayoutDashboard size={18} className="text-[#D4AF37]" />
+              <span>Vue Globale</span>
+            </Link>
+
             <Link
               href="/dashboard/validations"
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-[#00F0FF]/10 text-[#00F0FF] border border-[#00F0FF]/30 transition"
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"
             >
-              <CheckCircle size={18} />
+              <CheckCircle size={18} className="text-[#00F0FF]" />
               <span>Validations</span>
             </Link>
 
             <Link
-              href="/dashboard"
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/50 transition"
+              href="/dashboard/calendrier"
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"
             >
-              <LayoutDashboard size={18} />
-              <span>Vue Globale</span>
+              <Calendar size={18} className="text-emerald-400" />
+              <span>Calendrier</span>
             </Link>
 
-            <div className="pt-4 pb-2 text-[10px] uppercase font-bold tracking-wider text-slate-500">
-              Automatisation
-            </div>
+            <Link
+              href="/dashboard/veille"
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"
+            >
+              <Search size={18} className="text-amber-400" />
+              <span>Veille & Marché</span>
+            </Link>
 
-            <div className="flex items-center gap-3 px-3 py-2 text-sm text-slate-500 cursor-not-allowed">
-              <Calendar size={18} />
-              <span>Calendrier (Phase 6)</span>
-            </div>
-
-            <div className="flex items-center gap-3 px-3 py-2 text-sm text-slate-500 cursor-not-allowed">
-              <Search size={18} />
-              <span>Veille (Phase 7)</span>
-            </div>
-
-            <div className="flex items-center gap-3 px-3 py-2 text-sm text-slate-500 cursor-not-allowed">
-              <Sliders size={18} />
-              <span>Paramètres (Phase 9)</span>
-            </div>
+            <Link
+              href="/dashboard/parametres"
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"
+            >
+              <Sliders size={18} className="text-purple-400" />
+              <span>Paramètres</span>
+            </Link>
           </nav>
         </div>
 
-        {/* Pied de navigation : Statut Niveau 1 */}
-        <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-lg text-xs space-y-1">
+        {/* Badge d'état en bas de menu */}
+        <div className="bg-[#050B14] border border-slate-800 p-3.5 rounded-xl text-xs space-y-1.5">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-emerald-400">Niveau 1 Actif</span>
+            <span className="font-bold text-emerald-400">Système Opérationnel</span>
           </div>
-          <p className="text-[11px] text-slate-400">
-            Supervision humaine obligatoire avant publication.
+          <p className="text-[11px] text-slate-400 leading-relaxed">
+            MASTER DIGITAL STUDIO instance privée connectée à Meta & Supabase.
           </p>
         </div>
       </aside>
 
       {/* 2. ZONE DE CONTENU PRINCIPALE */}
-      <div className="flex-1 flex flex-col">
-        {/* Bandeau d'en-tête */}
-        <header className="h-16 border-b border-slate-800 px-8 flex items-center justify-between bg-[#0A192F]/30 backdrop-blur">
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="h-16 border-b border-slate-800 px-8 flex items-center justify-between bg-[#0A192F]/40 backdrop-blur shrink-0">
           <div className="flex items-center gap-3">
-            <span className="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-mono">
-              MASTER DIGITAL STUDIO • PRIVATE INSTANCE
+            <span className="text-xs bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 px-3 py-1 rounded-full font-mono font-bold">
+              PAGE ID : 1465355409997877
             </span>
           </div>
 
-          {/* Indicateur de sécurité Kill Switch */}
-          <div className="flex items-center gap-2 text-xs bg-red-950/40 border border-red-800/40 text-red-300 px-3 py-1.5 rounded-md">
-            <ShieldAlert size={14} className="text-red-400" />
-            <span>Kill Switch : <strong>PRÊT (Normal)</strong></span>
+          <div className="flex items-center gap-2 text-xs bg-slate-900 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-lg">
+            <ShieldAlert size={14} className="text-emerald-400" />
+            <span>Sécurité : <strong>Active</strong></span>
           </div>
         </header>
 
-        {/* Contenu de la page */}
         <main className="flex-1 p-8 overflow-y-auto">
           {children}
         </main>
